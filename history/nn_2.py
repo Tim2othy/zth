@@ -7,7 +7,8 @@ x_test, x_train, y_test, y_train = to_torch(x_test, x_train, y_test, y_train)
 
 def backprop_fc(bias, weights: to.Tensor, input: to.Tensor, output_error: to.Tensor):
     input_error = to.matmul(output_error, weights.T)
-    weights = weights * (1 - lr * weight_decay) - lr * to.matmul(input.T, output_error)
+    weights *= 1 - lr * weight_decay
+    weights -= lr * to.matmul(input.T, output_error)
     bias -= lr * to.sum(output_error, dim=0, keepdim=True)
     return input_error
 

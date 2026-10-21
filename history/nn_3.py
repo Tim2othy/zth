@@ -1,32 +1,9 @@
 import torch as to
 from load_mnist import to_torch, x_test, x_train, y_test, y_train
+from nn_1 import cross_entropy, relu, relu_prime, softmax, test
+from nn_2 import backprop_fc
 
 x_test, x_train, y_test, y_train = to_torch(x_test, x_train, y_test, y_train)
-
-
-def cross_entropy(y_true, y_pred):
-    return -to.mean(to.log(y_pred[to.arange(len(y_pred)), to.argmax(y_true, dim=1)]))
-
-
-def relu(x):
-    return to.clamp(x, min=0)
-
-
-def relu_prime(x):
-    return x > 0
-
-
-def softmax(x):
-    exp_values = to.exp(x - to.max(x, dim=1, keepdim=True)[0])
-    return exp_values / to.sum(exp_values, dim=1, keepdim=True)
-
-
-def backprop_fc(bias, weights: to.Tensor, input: to.Tensor, output_error: to.Tensor):
-    input_error = to.matmul(output_error, weights.T)
-    weights *= 1 - lr * weight_decay
-    weights -= lr * to.matmul(input.T, output_error)
-    bias -= lr * to.sum(output_error, dim=0, keepdim=True)
-    return input_error
 
 
 def train():
@@ -54,24 +31,6 @@ def train():
 
             train_loss += cross_entropy(label, prediction) * len(idx)
         print(f"Epoch {epoch + 1}/{epochs} the loss is {train_loss / 60000:.3f}")
-
-
-def test():
-    test_error_rate = 0
-    for i in range(10000):
-        """forward propagation"""
-        pixels = x_test[i]
-        label_vec = y_test[i]
-        label = to.argmax(label_vec)
-
-        output1 = relu(to.matmul(pixels, w1) + b1)
-        output2 = relu(to.matmul(output1, w2) + b2)
-        output3 = to.matmul(output2, w3) + b3
-
-        prediction = to.argmax(output3)
-        test_error_rate += label != prediction
-
-    print(f"Test error rate: {test_error_rate / 10000:.3f}")
 
 
 lr: float = 0.1
