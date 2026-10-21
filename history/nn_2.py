@@ -23,7 +23,7 @@ def softmax(x):
 
 def backprop_fc(bias, weights: to.Tensor, input: to.Tensor, output_error: to.Tensor):
     input_error = to.matmul(output_error, weights.T)
-    weights -= lr * to.matmul(input.T, output_error)
+    weights = weights * 1 - lr * to.matmul(input.T, output_error)
     bias -= lr * to.sum(output_error, dim=0, keepdim=True)
     return input_error
 
