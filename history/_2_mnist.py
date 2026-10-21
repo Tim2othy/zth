@@ -1,8 +1,5 @@
 import torch as to
-from load_mnist import to_torch, x_test, x_train, y_test, y_train
-from mnist_1 import test, train
-
-x_test, x_train, y_test, y_train = to_torch(x_test, x_train, y_test, y_train)
+from _1_mnist import test, train
 
 
 def backprop_fc(bias, weights: to.Tensor, input: to.Tensor, output_error: to.Tensor):
