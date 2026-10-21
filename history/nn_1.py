@@ -1,5 +1,4 @@
 import torch as to
-
 from load_mnist import to_torch, x_test, x_train, y_test, y_train
 
 x_test, x_train, y_test, y_train = to_torch(x_test, x_train, y_test, y_train)
@@ -22,9 +21,7 @@ def softmax(x):
     return exp_values / to.sum(exp_values, dim=1, keepdim=True)
 
 
-def backprop_fc(
-    bias: to.Tensor, weights: to.Tensor, input: to.Tensor, output_error: to.Tensor
-):
+def backprop_fc(bias, weights: to.Tensor, input: to.Tensor, output_error: to.Tensor):
     input_error = to.matmul(output_error, weights.T)
     weights -= lr * to.matmul(input.T, output_error)
     bias -= lr * to.sum(output_error, dim=0, keepdim=True)
