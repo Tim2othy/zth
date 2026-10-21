@@ -160,4 +160,5 @@ cython_debug/
 #.idea/
 
 data/clean/*
-history/input/*
+data/mnist/
+data/cifar/

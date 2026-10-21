@@ -1,17 +1,7 @@
 import torch as to
-from torchvision.datasets import CIFAR10
+from load import load_cifar
 
-train_set = CIFAR10("data", train=True, download=True)
-test_set = CIFAR10("data", train=False, download=True)
-
-x_train = to.tensor(train_set.data, dtype=to.float32) / 255
-x_test = to.tensor(test_set.data, dtype=to.float32) / 255
-mean = x_train.mean(dim=(0, 1, 2))
-std = x_train.std(dim=(0, 1, 2))
-x_train = ((x_train - mean) / std).reshape(len(x_train), -1)
-x_test = ((x_test - mean) / std).reshape(len(x_test), -1)
-y_train = to.nn.functional.one_hot(to.tensor(train_set.targets), 10).float()
-y_test = to.tensor(test_set.targets)
+x_train, y_train, x_test, y_test = load_cifar()
 
 
 def cross_entropy(y_true, y_pred):

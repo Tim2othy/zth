@@ -1,5 +1,7 @@
 import torch as to
-from load_mnist import x_test, x_train, y_test, y_train
+from load import load_mnist
+
+x_train, y_train, x_test, y_test = load_mnist()
 
 
 def cross_entropy(y_true, y_pred):

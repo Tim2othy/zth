@@ -1,7 +1,9 @@
 import torch as to
 from _1_mnist import cross_entropy, relu, relu_prime, softmax, test
 from _2_mnist import backprop_fc
-from load_mnist import x_train, y_train
+from load import load_mnist
+
+x_train, y_train, _, _ = load_mnist()
 
 
 def train():
