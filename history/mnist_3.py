@@ -1,7 +1,7 @@
 import torch as to
 from load_mnist import to_torch, x_test, x_train, y_test, y_train
-from nn_1 import cross_entropy, relu, relu_prime, softmax, test
-from nn_2 import backprop_fc
+from mnist_1 import cross_entropy, relu, relu_prime, softmax, test
+from mnist_2 import backprop_fc
 
 x_test, x_train, y_test, y_train = to_torch(x_test, x_train, y_test, y_train)
 

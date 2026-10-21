@@ -1,6 +1,6 @@
 import torch as to
 from load_mnist import to_torch, x_test, x_train, y_test, y_train
-from nn_1 import test, train
+from mnist_1 import test, train
 
 x_test, x_train, y_test, y_train = to_torch(x_test, x_train, y_test, y_train)
 
