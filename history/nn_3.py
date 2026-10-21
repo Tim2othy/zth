@@ -5,7 +5,7 @@ x_test, x_train, y_test, y_train = to_torch(x_test, x_train, y_test, y_train)
 
 
 def cross_entropy(y_true, y_pred):
-    return -to.log(y_pred[0, to.argmax(y_true)])
+    return -to.mean(to.log(y_pred[to.arange(len(y_pred)), to.argmax(y_true, dim=1)]))
 
 
 def relu(x):
@@ -23,35 +23,37 @@ def softmax(x):
 
 def backprop_fc(bias, weights: to.Tensor, input: to.Tensor, output_error: to.Tensor):
     input_error = to.matmul(output_error, weights.T)
-    weights = weights * (1 - lr * weight_decay) - lr * to.matmul(input.T, output_error)
+    weights *= 1 - lr * weight_decay
+    weights -= lr * to.matmul(input.T, output_error)
     bias -= lr * to.sum(output_error, dim=0, keepdim=True)
     return input_error
 
 
 def train():
-    train_loss = 0
-    for i in range(60000):
-        """forward propagation"""
-        pixels = x_train[i]
-        label = y_train[i]
+    for epoch in range(epochs):
+        train_loss = 0
+        perm = to.randperm(60000)
+        for i in range(0, 60000, batch_size):
+            """forward propagation"""
+            idx = perm[i : i + batch_size]
+            pixels = x_train[idx].reshape(len(idx), -1)
+            label = y_train[idx].reshape(len(idx), -1)
 
-        output1 = relu(to.matmul(pixels, w1) + b1)
-        output2 = relu(to.matmul(output1, w2) + b2)
-        output3 = to.matmul(output2, w3) + b3
-        prediction = softmax(output3)
+            output1 = relu(to.matmul(pixels, w1) + b1)
+            output2 = relu(to.matmul(output1, w2) + b2)
+            output3 = to.matmul(output2, w3) + b3
+            prediction = softmax(output3)
 
-        """backward propagation"""
-        error_direct = prediction - label
-        error3 = backprop_fc(b3, w3, output2, error_direct)
-        error3 *= relu_prime(output2)
-        error2 = backprop_fc(b2, w2, output1, error3)
-        error2 *= relu_prime(output1)
-        backprop_fc(b1, w1, pixels, error2)
+            """backward propagation"""
+            error_direct = (prediction - label) / len(idx)
+            error3 = backprop_fc(b3, w3, output2, error_direct)
+            error3 *= relu_prime(output2)
+            error2 = backprop_fc(b2, w2, output1, error3)
+            error2 *= relu_prime(output1)
+            backprop_fc(b1, w1, pixels, error2)
 
-        train_loss += cross_entropy(label, prediction)
-        if (i + 1) % 7500 == 0:
-            print(f"At {i + 1}/{60000} the loss is {train_loss / 7500:.3f}")
-            train_loss = 0
+            train_loss += cross_entropy(label, prediction) * len(idx)
+        print(f"Epoch {epoch + 1}/{epochs} the loss is {train_loss / 60000:.3f}")
 
 
 def test():
@@ -72,8 +74,10 @@ def test():
     print(f"Test error rate: {test_error_rate / 10000:.3f}")
 
 
-lr: float = 0.02
+lr: float = 0.1
 weight_decay: float = 1e-5
+batch_size: int = 32
+epochs: int = 5
 
 d_input = 28 * 28
 d1 = 100
