@@ -73,7 +73,7 @@ def test():
 
 
 lr: float = 0.02
-weight_decay: float = 1e-4
+weight_decay: float = 1e-5
 
 d_input = 28 * 28
 d1 = 100

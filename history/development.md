@@ -9,7 +9,7 @@ Test error rate: 0.072
 
 
 `nn_2`
-Test error rate: 0.627
+Test error rate: 0.59
 Changes
 - He init
 - light weight decay
